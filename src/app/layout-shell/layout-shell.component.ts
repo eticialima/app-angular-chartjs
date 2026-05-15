@@ -62,12 +62,12 @@ export class LayoutShellComponent {
         {
           label: 'Performance',
           icon: 'monitoring',
-          disabled: true
+          route: '/teste'
         },
         {
           label: 'Indicadores',
           icon: 'insights',
-          disabled: true
+          route: '/teste2'
         }
       ]
     }

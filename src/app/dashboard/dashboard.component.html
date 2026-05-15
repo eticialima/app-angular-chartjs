@@ -1,22 +1,14 @@
 <section class="dashboard-grid">
-  <mat-card class="hero-card" appearance="outlined">
-    <mat-card-content>
-      <p class="eyebrow">Visao geral</p>
-      <h1>Seu grafico agora mora no dashboard</h1>
-      <p class="description">
-        O layout ficou separado em shell + conteudo, com sidebar em Material e o
-        grafico destacado como bloco principal da tela.
-      </p>
-      <button mat-flat-button type="button" (click)="randomizeData()">
+  <mat-card class="chart-card" appearance="outlined">
+
+    <mat-card-header>
+        <mat-card-title>Vendas por mes</mat-card-title>
+        <mat-card-subtitle>Exemplo com Chart.js</mat-card-subtitle>
+      
+
+       <button mat-flat-button type="button" (click)="randomizeData()">
         Atualizar valores
       </button>
-    </mat-card-content>
-  </mat-card>
-
-  <mat-card class="chart-card" appearance="outlined">
-    <mat-card-header>
-      <mat-card-title>Vendas por mes</mat-card-title>
-      <mat-card-subtitle>Exemplo com Chart.js</mat-card-subtitle>
     </mat-card-header>
 
     <mat-card-content class="chart-content">

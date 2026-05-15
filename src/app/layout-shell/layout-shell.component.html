@@ -1,0 +1,77 @@
+<mat-sidenav-container class="shell">
+  <mat-sidenav
+    class="shell-sidebar"
+    [mode]="isMobile() ? 'over' : 'side'"
+    [opened]="sidebarOpened()">
+    <div class="brand">
+      <div class="brand-badge">ET</div>
+      <div>
+        <strong>ETICIA Analytics</strong>
+        <p>Painel com Angular Material</p>
+      </div>
+    </div>
+
+    <mat-divider />
+
+    <mat-tree
+      class="menu-tree"
+      [dataSource]="menuNodes"
+      [childrenAccessor]="childrenAccessor">
+      <mat-tree-node *matTreeNodeDef="let node" class="menu-node">
+        @if (node.route) {
+          <a
+            class="menu-link leaf-link"
+            [routerLink]="node.route"
+            routerLinkActive="active-link"
+            [routerLinkActiveOptions]="{ exact: true }"
+            (click)="closeSidebarOnMobile()">
+            <span class="tree-indent"></span>
+            <mat-icon>{{ node.icon }}</mat-icon>
+            <span>{{ node.label }}</span>
+          </a>
+        } @else {
+          <div class="menu-link leaf-link muted-link" [class.disabled-link]="node.disabled">
+            <span class="tree-indent"></span>
+            <mat-icon>{{ node.icon }}</mat-icon>
+            <span>{{ node.label }}</span>
+          </div>
+        }
+      </mat-tree-node>
+
+      <mat-nested-tree-node
+        *matTreeNodeDef="let node; when: hasChild"
+        class="menu-branch">
+        <button class="menu-link branch-link" type="button" (click)="toggleNode(node)">
+          <mat-icon class="expand-icon">
+            {{ node.expanded ? 'expand_more' : 'chevron_right' }}
+          </mat-icon>
+          <mat-icon>{{ node.icon }}</mat-icon>
+          <span>{{ node.label }}</span>
+        </button>
+
+        @if (node.expanded) {
+          <div class="menu-children">
+            <ng-container matTreeNodeOutlet />
+          </div>
+        }
+      </mat-nested-tree-node>
+    </mat-tree>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <mat-toolbar class="shell-toolbar">
+      <button mat-icon-button type="button" (click)="toggleSidebar()">
+        <mat-icon>menu</mat-icon>
+      </button>
+
+      <div class="toolbar-copy">
+        <strong>Dashboard</strong>
+        <span>Resumo de performance com Chart.js</span>
+      </div>
+    </mat-toolbar>
+
+    <main class="shell-content">
+      <router-outlet />
+    </main>
+  </mat-sidenav-content>
+</mat-sidenav-container>

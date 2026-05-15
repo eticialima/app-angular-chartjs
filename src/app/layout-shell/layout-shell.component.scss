@@ -1,0 +1,164 @@
+:host {
+  display: block;
+  height: 100vh;
+}
+
+.shell {
+  height: 100vh;
+  background: #edf2f7;
+}
+
+.shell-sidebar {
+  width: 280px;
+  padding: 0;
+  border-right: 1px solid rgba(21, 32, 51, 0.08);
+  border-radius: 0;
+  background: #ffffff;
+}
+
+.brand {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  min-height: 72px;
+  padding: 0 20px;
+}
+
+.brand-badge {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #0f766e, #0ea5e9);
+  color: #fff;
+  font-weight: 700;
+}
+
+.brand p {
+  margin: 4px 0 0;
+  color: #64748b;
+  font-size: 0.92rem;
+}
+
+.menu-tree {
+  padding: 16px 12px 0;
+  background: transparent;
+}
+
+.menu-node,
+.menu-branch {
+  display: block;
+}
+
+.menu-branch + .menu-branch,
+.menu-branch + .menu-node,
+.menu-node + .menu-branch,
+.menu-node + .menu-node {
+  margin-top: 10px;
+}
+
+.menu-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  background: transparent;
+  color: #334155;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: 12px;
+}
+
+.menu-link:hover {
+  background: rgba(15, 118, 110, 0.06);
+}
+
+.branch-link {
+  justify-content: flex-start;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.leaf-link {
+  min-height: 40px;
+  padding-left: 38px;
+  font-size: 0.95rem;
+}
+
+.menu-children {
+  overflow: hidden;
+  padding-top: 6px;
+}
+
+.tree-indent {
+  width: 10px;
+  height: 10px;
+  border-left: 1px solid rgba(148, 163, 184, 0.7);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.7);
+  transform: translateY(-2px);
+}
+
+.active-link {
+  color: #0f172a;
+  background: rgba(15, 118, 110, 0.12);
+  box-shadow: inset 2px 0 0 #0f766e;
+}
+
+.muted-link {
+  color: #94a3b8;
+}
+
+.muted-link:hover {
+  background: transparent;
+}
+
+.disabled-link {
+  cursor: default;
+}
+
+.shell-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  gap: 16px;
+  height: 72px;
+  padding: 0 20px;
+  background: #ffffff;
+  border-bottom: 1px solid rgba(21, 32, 51, 0.08);
+}
+
+.expand-icon {
+  color: #64748b;
+}
+
+.toolbar-copy {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.toolbar-copy span {
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+.shell-content {
+  padding: 24px;
+}
+
+@media (max-width: 840px) {
+  .brand {
+    padding-right: 56px;
+  }
+
+  .shell-content {
+    padding: 16px;
+  }
+}

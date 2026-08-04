@@ -52,10 +52,10 @@ export class DashboardComponent implements AfterViewInit {
     const config: ChartConfiguration = {
       type: 'bar' as ChartType,
       data: {
-        labels: ['Janeiro', 'Fevereiro', 'Marco', 'Abril', 'Maio', 'Junho'],
+        labels: ['January', 'February', 'March', 'April', 'May', 'June'],
         datasets: [
           {
-            label: 'Vendas',
+            label: 'Sales',
             data: this.generateValues(),
             backgroundColor: [
               '#0f766e',
@@ -80,7 +80,7 @@ export class DashboardComponent implements AfterViewInit {
           },
           title: {
             display: true,
-            text: 'Vendas por mes'
+            text: 'Sales by month'
           }
         },
         scales: {

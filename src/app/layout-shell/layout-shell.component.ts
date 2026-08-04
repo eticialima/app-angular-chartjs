@@ -43,7 +43,7 @@ export class LayoutShellComponent {
 
   protected readonly menuNodes: MenuNode[] = [
     {
-      label: 'Painel principal',
+      label: 'Main panel',
       icon: 'space_dashboard',
       expanded: true,
       children: [
@@ -55,7 +55,7 @@ export class LayoutShellComponent {
       ]
     },
     {
-      label: 'Exploracao',
+      label: 'Exploration',
       icon: 'account_tree',
       expanded: true,
       children: [
@@ -65,7 +65,7 @@ export class LayoutShellComponent {
           route: '/teste'
         },
         {
-          label: 'Indicadores',
+          label: 'Metrics',
           icon: 'insights',
           route: '/teste2'
         }
